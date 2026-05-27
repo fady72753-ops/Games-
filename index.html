@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>STICK LEGENDS</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+font-family:Arial;
+background:#0f172a;
+}
+
+#game{
+position:relative;
+width:100vw;
+height:100vh;
+overflow:hidden;
+background:
+linear-gradient(to top,#111827,#1e293b,#0f172a);
+}
+
+/* خلفية */
+.stars{
+position:absolute;
+width:100%;
+height:100%;
+background-image:
+radial-gradient(white 1px, transparent 1px);
+background-size:50px 50px;
+opacity:.3;
+animation:starsMove 40s linear infinite;
+}
+
+@keyframes starsMove{
+from{transform:translateY(0)}
+to{transform:translateY(100px)}
+}
+
+/* مدينة */
+.city{
+position:absolute;
+bottom:0;
+width:100%;
+height:250px;
+background:
+linear-gradient(to top,#111,#222);
+}
+
+.building{
+position:absolute;
+bottom:0;
+background:#1f2937;
+border-top:3px solid #38bdf8;
+}
+
+/* UI */
+#ui{
+position:absolute;
+top:15px;
+left:15px;
+z-index:100;
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.uiBox{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(10px);
+padding:12px 20px;
+border-radius:15px;
+color:white;
+font-size:20px;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+}
+
+/* منصات */
+.platform{
+position:absolute;
+bottom:0;
+background:#111;
+border-top:10px solid #38bdf8;
+box-shadow:0 0 20px #38bdf8;
+}
+
+#platform1{
+left:0;
+width:180px;
+height:260px;
+}
+
+#platform2{
+width:130px;
+height:260px;
+}
+
+/* اللاعب */
+#player{
+position:absolute;
+width:55px;
+height:70px;
+bottom:260px;
+left:100px;
+background:#ef4444;
+border-radius:15px;
+transition:1s linear;
+box-shadow:0 0 20px red;
+}
+
+.eye{
+position:absolute;
+width:10px;
+height:10px;
+background:white;
+border-radius:50%;
+top:15px;
+}
+
+.eye1{left:10px;}
+.eye2{right:10px;}
+
+.leg{
+position:absolute;
+width:10px;
+height:20px;
+background:black;
+bottom:-15px;
+animation:walk .3s infinite alternate;
+}
+
+.leg1{left:10px;}
+.leg2{right:10px;}
+
+@keyframes walk{
+from{transform:rotate(-20deg)}
+to{transform:rotate(20deg)}
+}
+
+/* العصاية */
+#stick{
+position:absolute;
+width:7px;
+height:0;
+background:white;
+left:176px;
+bottom:260px;
+transform-origin:bottom;
+border-radius:10px;
+box-shadow:0 0 20px white;
+}
+
+/* العملات */
+.coin{
+position:absolute;
+width:25px;
+height:25px;
+background:gold;
+border-radius:50%;
+bottom:310px;
+box-shadow:0 0 20px gold;
+animation:coinAnim 1s infinite alternate;
+}
+
+@keyframes coinAnim{
+from{transform:translateY(0)}
+to{transform:translateY(-10px)}
+}
+
+/* Perfect */
+#perfect{
+position:absolute;
+top:120px;
+left:50%;
+transform:translateX(-50%);
+font-size:60px;
+font-weight:bold;
+color:gold;
+display:none;
+text-shadow:0 0 20px gold;
+animation:perfectAnim 1s forwards;
+z-index:200;
+}
+
+@keyframes perfectAnim{
+0%{opacity:0; transform:translateX(-50%) scale(.5);}
+50%{opacity:1; transform:translateX(-50%) scale(1.3);}
+100%{opacity:0; transform:translateX(-50%) scale(1); }
+}
+
+/* متجر ونوافذ منبثقة */
+#shop, #mainMenu, #accountModal, #settingsModal {
+position:absolute;
+inset:0;
+background:rgba(15, 23, 42, 0.95);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:300;
+}
+
+#shop, #accountModal, #settingsModal {
+display: none;
+background:rgba(0,0,0,.85);
+}
+
+/* القائمة الرئيسية */
+#mainMenu h1 {
+color: white;
+font-size: 65px;
+margin-bottom: 40px;
+text-shadow: 0 0 25px #38bdf8;
+font-family: 'Arial Black', sans-serif;
+letter-spacing: 2px;
+}
+
+.menu-top-right {
+position: absolute;
+top: 20px;
+right: 20px;
+}
+
+.menu-top-left {
+position: absolute;
+top: 20px;
+left: 20px;
+}
+
+.btn-play {
+padding: 20px 60px;
+font-size: 32px;
+font-weight: bold;
+background: linear-gradient(45deg, #38bdf8, #0284c7);
+box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+from { transform: scale(1); }
+to { transform: scale(1.08); }
+}
+
+.modal-content {
+background: #1e293b;
+padding: 30px;
+border-radius: 20px;
+border: 2px solid #38bdf8;
+text-align: center;
+color: white;
+min-width: 300px;
+}
+
+.modal-content input {
+width: 100%;
+padding: 10px;
+margin: 15px 0;
+border-radius: 8px;
+border: none;
+font-size: 16px;
+}
+
+.setting-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin: 15px 0;
+font-size: 18px;
+}
+
+#shop h1{
+color:white;
+margin-bottom:30px;
+font-size:50px;
+}
+
+.skins{
+display:flex;
+gap:20px;
+}
+
+.skin{
+width:80px;
+height:80px;
+border-radius:20px;
+cursor:pointer;
+border:4px solid white;
+transition:.3s;
+}
+
+.skin:hover{transform:scale(1.1);}
+.red{background:red;}
+.blue{background:deepskyblue;}
+.green{background:limegreen;}
+.purple{background:purple;}
+.gold{background:gold;}
+
+/* أزرار */
+button{
+padding:15px 30px;
+border:none;
+border-radius:15px;
+font-size:20px;
+cursor:pointer;
+background:#38bdf8;
+color:white;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{transform:scale(1.05);}
+
+/* Game Over */
+#gameOver{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.85);
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:500;
+}
+
+#gameOver h1{
+font-size:80px;
+color:white;
+margin-bottom:20px;
+text-shadow:0 0 20px red;
+}
+
+/* Powers */
+#powers{
+position:absolute;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+display:flex;
+gap:15px;
+z-index:100;
+}
+
+.power{
+width:70px;
+height:70px;
+background:rgba(255,255,255,.1);
+border-radius:20px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+color:white;
+backdrop-filter:blur(10px);
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<div class="stars"></div>
+
+<div class="city">
+<div class="building" style="left:50px;width:100px;height:180px"></div>
+<div class="building" style="left:200px;width:120px;height:220px"></div>
+<div class="building" style="left:380px;width:90px;height:160px"></div>
+<div class="building" style="left:520px;width:140px;height:240px"></div>
+</div>
+
+<div id="mainMenu">
+    <div class="menu-top-right">
+        <button onclick="openModal('accountModal', event)">👤 إضافة حساب</button>
+    </div>
+    <div class="menu-top-left">
+        <button onclick="openModal('settingsModal', event)">⚙️ الإعدادات</button>
+    </div>
+    
+    <h1>STICK LEGENDS</h1>
+    
+    <button class="btn-play" onclick="startGame(event)">PLAY</button>
+</div>
+
+<div id="accountModal">
+    <div class="modal-content">
+        <h2>إنشاء حساب جديد</h2>
+        <input type="text" id="usernameInput" placeholder="اسم المستخدم...">
+        <input type="password" placeholder="كلمة المرور...">
+        <button onclick="saveAccount(event)">حفظ</button>
+        <button style="background:#ef4444" onclick="closeModal('accountModal', event)">إغلاق</button>
+    </div>
+</div>
+
+<div id="settingsModal">
+    <div class="modal-content">
+        <h2>الإعدادات</h2>
+        <hr style="margin:10px 0; opacity:0.3">
+        <div class="setting-row">
+            <span>المؤثرات الصوتية</span>
+            <input type="checkbox" checked style="width:20px; margin:0">
+        </div>
+        <div class="setting-row">
+            <span>الموسيقى</span>
+            <input type="checkbox" checked style="width:20px; margin:0">
+        </div>
+        <button onclick="closeModal('settingsModal', event)">موافق</button>
+    </div>
+</div>
+
+<div id="ui">
+<div class="uiBox">Score: <span id="score">0</span></div>
+<div class="uiBox">Coins: <span id="coins">0</span></div>
+<div class="uiBox">High: <span id="high">0</span></div>
+<div class="uiBox">Level: <span id="level">1</span></div>
+<button onclick="openShop(event)">Shop</button>
+</div>
+
+<div id="perfect">PERFECT!</div>
+
+<div id="platform1" class="platform"></div>
+<div id="platform2" class="platform"></div>
+
+<div id="stick"></div>
+
+<div id="player">
+<div class="eye eye1"></div>
+<div class="eye eye2"></div>
+<div class="leg leg1"></div>
+<div class="leg leg2"></div>
+</div>
+
+<div class="coin" id="coin"></div>
+
+<div id="powers">
+<div class="power" onclick="slowMotion(event)">⏱</div>
+<div class="power" onclick="doubleCoins(event)">💰</div>
+</div>
+
+<div id="shop">
+<h1>SKINS SHOP</h1>
+<div class="skins">
+<div class="skin red" onclick="changeSkin('red')"></div>
+<div class="skin blue" onclick="changeSkin('deepskyblue')"></div>
+<div class="skin green" onclick="changeSkin('limegreen')"></div>
+<div class="skin purple" onclick="changeSkin('purple')"></div>
+<div class="skin gold" onclick="changeSkin('gold')"></div>
+</div>
+<button onclick="closeShop(event)">Close</button>
+</div>
+
+<div id="gameOver">
+<h1>GAME OVER</h1>
+<button onclick="restartGame(event)">Restart</button>
+</div>
+
+</div>
+
+<script>
+const stick = document.getElementById('stick');
+const player = document.getElementById('player');
+const platform2 = document.getElementById('platform2');
+
+const scoreText = document.getElementById('score');
+const coinText = document.getElementById('coins');
+const highText = document.getElementById('high');
+const levelText = document.getElementById('level');
+
+const gameOver = document.getElementById('gameOver');
+const perfectText = document.getElementById('perfect');
+const mainMenu = document.getElementById('mainMenu');
+
+const coin = document.getElementById('coin');
+
+let stickHeight = 0;
+let growing = false;
+let gameStarted = false; 
+
+let score = 0;
+let coins = 0;
+let level = 1;
+
+let moveTimeout1 = null;
+let moveTimeout2 = null;
+let moveTimeout3 = null;
+let moveTimeout4 = null;
+let roundTimeout = null;
+
+let highScore = localStorage.getItem('highscore') || 0;
+highText.innerText = highScore;
+
+let platform2X = 350;
+let platform2Width = 120;
+let coinMultiplier = 1;
+
+function placePlatform(){
+platform2X = 250 + Math.random() * 400;
+platform2Width = 70 + Math.random() * 100;
+platform2.style.left = platform2X + 'px';
+platform2.style.width = platform2Width + 'px';
+coin.style.left = (platform2X + platform2Width/2) + 'px';
+}
+
+placePlatform();
+
+function startGame(e) {
+    if(e) e.stopPropagation(); 
+    mainMenu.style.display = 'none';
+    // نعطي اللعبة 200 مللي ثانية للتأكد من اختفاء القائمة تماماً قبل السماح باللمس
+    setTimeout(() => {
+        gameStarted = true;
+    }, 200);
+}
+
+function openModal(id, e) {
+    if(e) e.stopPropagation();
+    document.getElementById(id).style.display = 'flex';
+}
+
+function closeModal(id, e) {
+    if(e) e.stopPropagation();
+    document.getElementById(id).style.display = 'none';
+}
+
+function saveAccount(e) {
+    if(e) e.stopPropagation();
+    let name = document.getElementById('usernameInput').value;
+    if(name) {
+        alert("أهلاً بك " + name + "! تم حفظ الحساب.");
+    }
+    closeModal('accountModal');
+}
+
+function growStick(){
+if(!growing) return;
+stickHeight += 5;
+stick.style.height = stickHeight + 'px';
+requestAnimationFrame(growStick);
+}
+
+function startGrow(e){
+// شرط أمان: إذا لم تبدأ اللعبة، أو القائمة مفتوحة، أو شاشة الخسارة ظاهرة؛ لا تفعل شيئاً
+if(!gameStarted) return; 
+if(gameOver.style.display === 'flex' || mainMenu.style.display === 'flex' || document.getElementById('shop').style.display === 'flex') return;
+
+// التأكد من أن الضغطة لم تكن على أزرار الـ Powers بالأسفل
+if(e.target.closest('#powers') || e.target.closest('#ui')) return;
+
+e.preventDefault();
+if(growing) return;
+growing = true;
+growStick();
+}
+
+function stopGrow(){
+if(!gameStarted || !growing) return;
+growing = false;
+stick.style.transition = '.5s';
+stick.style.transform = 'rotate(90deg)';
+let distance = platform2X - 180;
+
+moveTimeout1 = setTimeout(()=>{
+if(stickHeight >= distance && stickHeight <= distance + platform2Width){
+player.style.transition = '1s linear';
+player.style.left = (platform2X + 40) + 'px';
+score++;
+coins += 5 * coinMultiplier;
+
+if(score > highScore){
+highScore = score;
+localStorage.setItem('highscore', highScore);
+}
+
+if(score % 5 === 0){ level++; }
+
+scoreText.innerText = score;
+coinText.innerText = coins;
+highText.innerText = highScore;
+levelText.innerText = level;
+
+let perfectZone = distance + platform2Width/2;
+if(Math.abs(stickHeight - perfectZone) < 10){
+perfectText.style.display = 'block';
+moveTimeout2 = setTimeout(()=>{ perfectText.style.display = 'none'; },1000);
+coins += 20;
+}
+roundTimeout = setTimeout(nextRound,1000);
+}else{
+player.style.transition = '1s linear';
+player.style.left = (180 + stickHeight) + 'px';
+moveTimeout3 = setTimeout(()=>{
+player.style.bottom = '-200px';
+document.body.style.transition = '.2s';
+document.body.style.transform = 'translateX(10px)';
+moveTimeout4 = setTimeout(()=>{ document.body.style.transform = 'translateX(0px)'; },200);
+setTimeout(()=>{ gameOver.style.display = 'flex'; },500);
+},1000);
+}
+},500);
+}
+
+function nextRound(){
+player.style.transition = 'none';
+player.style.left = '100px';
+player.style.bottom = '260px';
+stick.style.transition = 'none';
+stick.style.height = '0px';
+stick.style.transform = 'rotate(0deg)';
+stickHeight = 0;
+placePlatform();
+}
+
+function restartGame(e){
+if(e) e.stopPropagation();
+
+// إيقاف وتصفير كل العمليات المؤقتة بالخلفية فوراً
+clearTimeout(moveTimeout1);
+clearTimeout(moveTimeout2);
+clearTimeout(moveTimeout3);
+clearTimeout(moveTimeout4);
+clearTimeout(roundTimeout);
+
+// تصغير العدادات
+score = 0;
+coins = 0;
+level = 1;
+scoreText.innerText = 0;
+coinText.innerText = 0;
+levelText.innerText = 1;
+
+// إعادة اللاعب فوراً للمنصة الأولى (إلغاء الانتقال التدرجي)
+player.style.transition = 'none';
+player.style.bottom = '260px';
+player.style.left = '100px';
+
+// إعادة ضبط العصا تماماً
+stick.style.transition = 'none';
+stick.style.height = '0px';
+stick.style.transform = 'rotate(0deg)';
+stickHeight = 0;
+
+// إخفاء القوائم وتوليد منصة جديدة عشوائية
+gameOver.style.display = 'none';
+placePlatform();
+
+// تأكيد جهوزية اللعبة
+gameStarted = true;
+}
+
+function changeSkin(color){
+player.style.background = color;
+player.style.boxShadow = `0 0 20px ${color}`;
+}
+
+function openShop(e){ if(e) e.stopPropagation(); shop.style.display = 'flex'; }
+function closeShop(e){ if(e) e.stopPropagation(); shop.style.display = 'none'; }
+
+function slowMotion(e){
+if(e) e.stopPropagation();
+document.body.style.transition = '1s';
+document.body.style.filter = 'blur(2px)';
+setTimeout(()=>{ document.body.style.filter = 'blur(0px)'; },2000);
+}
+
+function doubleCoins(e){
+if(e) e.stopPropagation();
+coinMultiplier = 2;
+setTimeout(()=>{ coinMultiplier = 1; },5000);
+}
+
+document.addEventListener('mousedown', startGrow);
+document.addEventListener('touchstart', startGrow);
+document.addEventListener('mouseup', stopGrow);
+document.addEventListener('touchend', stopGrow);
+</script>
+
+</body>
+</html>
